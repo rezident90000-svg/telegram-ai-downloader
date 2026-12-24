@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دانلودر تلگرام</title>
+<style>
+body {
+  margin:0;
+  background:#101827;
+  color:white;
+  font-family:tahoma;
+  text-align:center;
+}
+.box {
+  background:#1e293b;
+  margin:35px 18px;
+  padding:25px;
+  border-radius:20px;
+}
+h2 {color:#38bdf8}
+input {
+  width:90%;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  margin:15px 0;
+  direction:ltr;
+  box-sizing:border-box;
+}
+button {
+  background:#229ed9;
+  color:white;
+  border:0;
+  padding:15px 30px;
+  border-radius:12px;
+  font-size:17px;
+}
+p {color:#cbd5e1;line-height:2}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🚀 دانلودر تلگرام</h2>
+<p>لینک مستقیم فایل را وارد کنید</p>
+<input id="url" type="url" placeholder="https://example.com/file.pdf">
+<br>
+<button onclick="downloadFile()">دانلود فایل</button>
+<p id="msg"></p>
+</div>
+<script>
+function downloadFile() {
+ const url=document.getElementById('url').value.trim();
+ const msg=document.getElementById('msg');
+
+ try {
+  const link=new URL(url);
+  if(!['http:','https:'].includes(link.protocol)) throw 0;
+  msg.innerText='در حال باز کردن لینک دانلود...';
+  window.open(link.href,'_blank');
+ } catch(e) {
+  msg.innerText='لطفاً یک لینک معتبر وارد کنید.';
+ }
+}
+</script>
+</body>
+</html>
